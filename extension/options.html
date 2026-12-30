@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Miscellany Clipper options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <picture>
+          <source srcset="icons/icon-dark-32.png" media="(prefers-color-scheme: dark)" />
+          <img src="icons/icon-32.png" alt="" width="22" height="22" class="brand-icon" />
+        </picture>
+        <h1>Miscellany</h1>
+      </div>
+    </header>
+    <main>
+    <h2>Options</h2>
+    <section>
+      <h3>Keyboard shortcut</h3>
+      <div>
+        <label><input type="checkbox" id="shortcut"> Save <span id="binding"></span></label>
+        <button class="link" id="configure">Change shortcut in Chrome</button>
+      </div>
+    </section>
+    <section>
+      <h3>Download ePub</h3>
+      <div>
+        <label><input type="checkbox" id="kindle"> Show in the save bar and right-click menu</label>
+      </div>
+    </section>
+    <section>
+      <h3>Highlights</h3>
+      <div>
+        <label><input type="checkbox" id="highlights"> Enabled</label>
+        <fieldset id="selection">
+          <label><input type="checkbox" id="highlightOnSave"> Highlight selected text on save</label>
+          <label><input type="checkbox" id="selectionMenu"> Show selection menu</label>
+          <label><input type="checkbox" id="quickHighlight"> Quick highlight (Option/Alt + select)</label>
+        </fieldset>
+      </div>
+    </section>
+    <section>
+      <h3>Account</h3>
+      <div>
+      <div id="signed-in-box" hidden>
+        <p id="account-hint" class="hint"></p>
+        <button id="sign-out-btn" class="secondary" type="button">Sign Out</button>
+      </div>
+
+      <div id="auth-box">
+        <p class="hint">Sign in with your Miscellany account to save and highlight articles.</p>
+        <button id="sign-in-btn" class="primary" type="button">Sign in to Miscellany</button>
+      </div>
+      <p id="settings-status"></p>
+      </div>
+    </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+name: Package Chrome Extension Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "extension/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & publish miscellany-chrome.zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Package extension ZIP
+        run: |
+          VERSION=$(node -p "require('./extension/manifest.json').version")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          (cd extension && zip -qr ../miscellany-chrome.zip . -x '*.DS_Store')
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${VERSION}"
+          NOTES="Miscellany Chrome Extension v${VERSION} (${GITHUB_SHA:0:7}). Download \`miscellany-chrome.zip\`, unzip it, and load unpacked at \`chrome://extensions\`."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" miscellany-chrome.zip --clobber
+            gh release edit "$TAG" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" miscellany-chrome.zip \
+              --title "Miscellany Chrome Extension v${VERSION}" \
+              --notes "$NOTES" \
+              --latest
+          fi
